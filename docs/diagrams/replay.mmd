@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor A as Analyst
+    participant F as Participant filter
+    participant R as Replay clock
+    participant V as Linked views
+    A->>F: Select verified participant
+    F->>R: Authorized UTC range
+    F-->>V: Untimed items in a separate list
+    R->>R: Sort by instant and source ID
+    loop Play, seek or step
+        A->>R: Move shared cursor
+        R-->>V: Update selection once
+        alt Location present and authorized
+            V->>V: Show observed position
+        else Location unavailable
+            V->>V: Leave a visible gap
+        end
+    end
+    R-->>A: Stop at final timed item

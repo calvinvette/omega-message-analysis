@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant A as Adapter
+    participant P as Policy
+    participant S as Evidence store
+    participant H as Hub
+    A->>P: Check workspace and source
+    P-->>A: Authorized scope
+    A->>S: Compare record ID and hash
+    alt New record
+        A->>S: Preserve offset and original
+        A->>S: Record UTC instant if known
+    else Exact replay
+        S-->>A: Reuse existing version
+    else Conflicting content
+        A->>S: Retain conflict for review
+    end
+    A->>H: Report progress without message content
