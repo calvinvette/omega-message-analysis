@@ -1,0 +1,13 @@
+flowchart TB
+    Import[import / versions] --> Evidence[Evidence references]
+    Import --> People[participants / verified IDs]
+    Links[links / scoped reference] --> People
+    People --> Filter[Shared selection and UTC range]
+    Filter --> Replay[replay / clock and cursor]
+    Filter --> Unknown[Untimed worklist]
+    Replay --> Views[views / conversation]
+    Replay --> Move[views / movement]
+    Evidence --> Views
+    Locations[Permitted observations] --> Move
+    classDef state fill:#e0f4ec,stroke:#1a7960,color:#12362b
+    class Filter,Replay state

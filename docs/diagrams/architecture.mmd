@@ -1,0 +1,13 @@
+flowchart TB
+    Input[Synthetic conversation] --> Ingest[Import adapter]
+    Ingest -->|Versioned items| DB[(PostgreSQL)]
+    Ingest -->|Original evidence| Raw[(RustFS)]
+    Ingest -->|Progress only| Hub[Core Hub]
+    DB --> Lookup[Authorized participant filter]
+    Core[Core policy] --> Lookup
+    Lookup --> Time[Time and replay state]
+    Time --> UI[HostUI linked views]
+    Time --> Unknown[Separate unknown times]
+    UI -.->|Optional reference| Court[Court Research]
+    classDef own fill:#dcf4ed,stroke:#107368,color:#10372f
+    class Ingest,Lookup,Time own

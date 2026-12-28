@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant M as Conversation
+    participant P as Core policy
+    participant C as Court Research
+    M->>P: Discover case action and request link
+    P-->>M: Short-lived reference
+    M->>C: Open case by reference
+    C->>P: Recheck both permissions and mapping
+    alt Current, verified and permitted
+        P-->>C: Authorized local reference
+        C-->>M: Open the permitted case view
+    else Expired or revoked during suspension
+        P-->>C: Deny without a preview
+        C-->>M: Unavailable, retain local filters
+    end
